@@ -13,4 +13,5 @@ const closeQuick=()=>{if(!modal)return;modal.classList.remove('open');modal.setA
 modal?.querySelectorAll('[data-close-quick]').forEach(el=>el.addEventListener('click',closeQuick));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal?.classList.contains('open'))closeQuick();});
 const showQuick=()=>{if(!modal)return;let dismissed=0;try{dismissed=Number(localStorage.getItem('tvc-quick-dismissed')||0)}catch(e){}if(Date.now()<dismissed)return;modal.classList.add('open');modal.setAttribute('aria-hidden','false');};
+document.querySelectorAll('[data-open-quick]').forEach(el=>el.addEventListener('click',showQuick));
 if(modal){let engaged=false;const engage=()=>{if(engaged)return;engaged=true;window.removeEventListener('scroll',onScroll);setTimeout(showQuick,18000);};const onScroll=()=>{if(window.scrollY>window.innerHeight*.55)engage();};window.addEventListener('scroll',onScroll,{passive:true});setTimeout(()=>{if(!engaged)engage();},30000);}
