@@ -12,3 +12,15 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[redirects]]
+  from = "/service-seo.html"
+  to = "/service-search-visibility.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-aeo-geo.html"
+  to = "/service-search-visibility.html"
+  status = 301
+  force = true
